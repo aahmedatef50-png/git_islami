@@ -23,19 +23,40 @@ class _HomeScreenState extends State<HomeScreen> {
     RadioTab(),
     TimeTab(),
   ];
+  List<String> backgroundImages = [
+    AppAssets.QuranBg,
+    AppAssets.HadethBg,
+    AppAssets.SebhaBg,
+    AppAssets.RadioBg,
+    AppAssets.TimeBg,
+
+  ];
 
   @override
   Widget build(BuildContext context) {
+    var height = MediaQuery
+        .of(context)
+        .size
+        .height;
+
     return Stack(
       children: [
         Image.asset(
-          AppAssets.QuranBg,
+          backgroundImages[selectedIndex],
           width: double.infinity,
           height: double.infinity,
           fit: BoxFit.fill,
         ),
         Scaffold(
-          body: tabslist[selectedIndex],
+          body: SafeArea(
+            child: Column(
+              spacing: height * 0.01,
+              children: [
+                Image.asset(AppAssets.logo),
+                Expanded(child: tabslist[selectedIndex])
+              ],
+            ),
+          ),
           backgroundColor: AppColors.transparentColor,
           bottomNavigationBar: Theme(
             data: Theme.of(
